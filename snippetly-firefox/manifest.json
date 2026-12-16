@@ -4,10 +4,11 @@
   "version": "2.0.0",
   "description": "Lightweight, private, multilingual text snippet expander for Mozilla Firefox on Windows, macOS, and Linux. Expand phrases and emails anywhere with conflict-free shortcuts.",
   "author": "Rasoul Firouzi",
+  "homepage_url": "https://github.com/rfirouzi/snippetly",
   "content_security_policy": "script-src 'self'; object-src 'self'; base-uri 'none'; frame-ancestors 'none';",
   "browser_specific_settings": {
     "gecko": {
-      "id": "snippetly@your-username.github.io",
+      "id": "snippetly@rfirouzi.github.io",
       "strict_min_version": "109.0"
     }
   },
