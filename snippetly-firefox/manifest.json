@@ -1,0 +1,63 @@
+{
+  "manifest_version": 2,
+  "name": "Snippetly — Text Snippets",
+  "version": "2.0.0",
+  "description": "Lightweight, private, multilingual text snippet expander for Mozilla Firefox on Windows, macOS, and Linux. Expand phrases and emails anywhere with conflict-free shortcuts.",
+  "author": "Rasoul Firouzi",
+  "content_security_policy": "script-src 'self'; object-src 'self'; base-uri 'none'; frame-ancestors 'none';",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "snippetly@your-username.github.io",
+      "strict_min_version": "109.0"
+    }
+  },
+  "icons": {
+    "48": "icons/icon.svg",
+    "96": "icons/icon.svg"
+  },
+  "permissions": [
+    "storage",
+    "<all_urls>"
+  ],
+  "browser_action": {
+    "default_title": "Snippetly — Text Snippets",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "48": "icons/icon.svg"
+    }
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "background": {
+    "scripts": [
+      "background.js"
+    ],
+    "persistent": false
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true,
+      "match_about_blank": true
+    }
+  ],
+  "commands": {
+    "open-snippet-picker": {
+      "suggested_key": {
+        "default": "Alt+Shift+Q",
+        "windows": "Alt+Shift+Q",
+        "mac": "Alt+Shift+Q",
+        "linux": "Alt+Shift+Q"
+      },
+      "description": "Open Snippetly quick snippet picker in the active text field"
+    }
+  }
+}

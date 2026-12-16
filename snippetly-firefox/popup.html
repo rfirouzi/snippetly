@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Snippetly</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand-wrap">
+      <img src="icons/icon.svg" alt="" width="22" height="22" class="logo" />
+      <span class="brand">Snippetly</span>
+    </div>
+    <div class="actions">
+      <select id="langSelect" class="lang-select" aria-label="Language"></select>
+      <button id="quickAddToggle" type="button" class="btn-ghost">+ New</button>
+      <button id="togglePause" type="button" class="btn-ghost">Pause</button>
+      <button id="openOptions" type="button" class="btn-primary">Manage</button>
+    </div>
+  </header>
+
+  <form id="quickAddForm" class="quick-add" hidden>
+    <div class="qa-grid">
+      <input id="qaName" type="text" dir="auto" required placeholder="Snippet name" />
+      <div class="qa-trigger" dir="ltr">
+        <span id="qaPrefix" class="qa-prefix">\</span>
+        <input id="qaShortcut" type="text" required placeholder="shortcut" />
+      </div>
+    </div>
+    <textarea id="qaContent" rows="3" dir="auto" required placeholder="Full text to expand..."></textarea>
+    <div class="qa-actions">
+      <span id="qaError" class="qa-error"></span>
+      <div class="qa-btns">
+        <button id="qaCancel" type="button" class="btn-ghost">Cancel</button>
+        <button id="qaSave" type="submit" class="btn-primary">Save</button>
+      </div>
+    </div>
+  </form>
+
+  <div class="controls">
+    <input id="searchInput" type="search" dir="auto" placeholder="Search snippets or shortcuts..." autofocus />
+    <div id="categoryBar" class="cat-bar" role="tablist"></div>
+  </div>
+
+  <div id="snippetList" class="list"></div>
+
+  <footer class="foot">
+    <span id="statusText">Loading snippets...</span>
+    <span id="footerHint" class="foot-hint">↑↓ · Enter to copy</span>
+  </footer>
+
+  <script src="i18n.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Snippetly — Snippet Manager</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-lockup">
+        <img src="icons/icon.svg" alt="" width="28" height="28" class="logo" />
+        <div>
+          <h1>Snippetly</h1>
+          <p id="subtitleText" class="subtitle">Private, conflict-free text snippets for Mozilla Firefox</p>
+        </div>
+      </div>
+      <div class="head-actions">
+        <select id="langSelect" class="lang-select" aria-label="Language"></select>
+        <button id="exportBtn" type="button" class="btn-secondary">Export JSON</button>
+        <label class="btn-secondary file-btn">
+          <span id="importBtnLabel">Import JSON</span>
+          <input id="importInput" type="file" accept=".json,application/json" hidden />
+        </label>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <div id="importNotice" class="notice-bar" hidden></div>
+
+    <!-- Section 1: Trigger Settings (Redesigned Full-Width Layout) -->
+    <section class="panel trigger-panel">
+      <div class="panel-head">
+        <div>
+          <h2 id="triggerHeading">1. Trigger Settings</h2>
+          <p id="triggerSub" class="side-desc-tight">
+            Inline prefixes require zero Ctrl/Alt/Win modifiers, making them immune to OS and browser keyboard conflicts.
+          </p>
+        </div>
+      </div>
+
+      <div class="preset-row" id="prefixPresets">
+        <button type="button" class="preset-btn" data-prefix="\">\ Backslash</button>
+        <button type="button" class="preset-btn" data-prefix=";">; Semicolon</button>
+        <button type="button" class="preset-btn" data-prefix="::">:: Double Colon</button>
+        <button type="button" class="preset-btn" data-prefix=",,">,, Double Comma</button>
+      </div>
+
+      <!-- Top Row: Custom Prefix left + Expansion Mode expanded to rightmost side with 3 checkboxes -->
+      <div class="trigger-top-grid">
+        <label>
+          <span id="customPrefixLabel">Custom Prefix (1–4 chars)</span>
+          <input id="prefixInput" type="text" maxlength="4" dir="ltr" />
+        </label>
+
+        <fieldset class="expansion-fieldset">
+          <legend id="expansionModeLabel">Expansion Mode (Trigger Keys)</legend>
+          <p id="expansionHint" class="field-hint">Select one, two, or all keys to expand your shortcut:</p>
+          <div class="key-checks">
+            <label class="key-check-box">
+              <input id="keySpaceCheck" type="checkbox" />
+              <span id="keySpaceLabel">Space</span>
+            </label>
+            <label class="key-check-box">
+              <input id="keyTabCheck" type="checkbox" />
+              <span id="keyTabLabel">Tab</span>
+            </label>
+            <label class="key-check-box">
+              <input id="keyEnterCheck" type="checkbox" />
+              <span id="keyEnterLabel">Enter</span>
+            </label>
+          </div>
+        </fieldset>
+      </div>
+
+      <div class="inline-checks">
+        <label class="check-row">
+          <input id="inlinePopupCheck" type="checkbox" />
+          <span id="inlinePopupLabel">Show inline autocomplete popup while typing</span>
+        </label>
+        <label class="check-row">
+          <input id="caseCheck" type="checkbox" />
+          <span id="caseLabel">Case-insensitive shortcut matching</span>
+        </label>
+      </div>
+
+      <!-- Underneath the two above fields: Larger Excluded Domains box + explanation + Save Settings -->
+      <div class="domains-block">
+        <label for="domainsInput">
+          <span id="excludedDomainsLabel">Excluded Domains</span>
+        </label>
+        <p id="excludedDomainsHint" class="field-hint">
+          Enter domains separated by commas where Snippetly should stay paused (for example: web IDEs, terminals, or banking sites). Password, OTP, and credit-card fields are always skipped automatically.
+        </p>
+        <textarea id="domainsInput" rows="3" dir="ltr" placeholder="github.dev, codepen.io, bank.example.com"></textarea>
+        <div class="domains-footer">
+          <span class="footnote-inline">
+            Rebind quick-picker hotkey anytime in <code>about:addons</code> → Manage Extension Shortcuts.
+          </span>
+          <button id="saveSettingsBtn" type="button" class="btn-primary">Save Settings</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: 2-Column Snippet Studio & Live Test Box -->
+    <div class="layout">
+      <div class="col-main">
+        <section class="panel">
+          <div class="panel-head">
+            <h2 id="formHeading">Create a New Snippet</h2>
+            <span class="hint">Supports {cursor}, {date}, {day}, {time}</span>
+          </div>
+          <form id="snippetForm" class="form-stack">
+            <input id="editId" type="hidden" />
+            <div class="grid-3-form">
+              <label>
+                <span id="nameLabel">Snippet Name</span>
+                <input id="nameInput" type="text" dir="auto" required placeholder="e.g. Professional Introduction" />
+              </label>
+              <label>
+                <span id="shortcutLabel">Shortcut</span>
+                <div class="prefix-field" dir="ltr">
+                  <span id="formPrefixBadge" class="prefix-badge">\</span>
+                  <input id="shortcutInput" type="text" required placeholder="intro" />
+                </div>
+              </label>
+              <label>
+                <span id="categoryLabel">Category</span>
+                <select id="categorySelect">
+                  <option value="Email">Email</option>
+                  <option value="Follow-up">Follow-up</option>
+                  <option value="Scheduling">Scheduling</option>
+                  <option value="Support">Support</option>
+                  <option value="Personal">Personal</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="token-row">
+              <span class="token-label">Insert token:</span>
+              <button type="button" class="token-btn" data-token="{cursor}">+ {cursor}</button>
+              <button type="button" class="token-btn" data-token="{date}">+ {date}</button>
+              <button type="button" class="token-btn" data-token="{day}">+ {day}</button>
+              <button type="button" class="token-btn" data-token="{time}">+ {time}</button>
+            </div>
+
+            <label>
+              <span id="bodyLabel">Full Expansion Text</span>
+              <textarea id="contentInput" rows="5" dir="auto" required placeholder="Write the reusable phrase or email you want inserted..."></textarea>
+            </label>
+
+            <div id="formError" class="error-msg" hidden></div>
+
+            <div class="form-actions">
+              <button type="submit" id="saveSnippetBtn" class="btn-primary">Save Snippet</button>
+              <button id="cancelEditBtn" type="button" class="btn-secondary" hidden>Cancel Edit</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2><span id="savedListHeading">Saved Snippets</span> (<span id="countLabel">0</span>)</h2>
+            <input id="filterInput" type="search" dir="auto" class="search-inline" placeholder="Filter saved snippets..." />
+          </div>
+          <div id="tableList" class="snippet-list"></div>
+        </section>
+      </div>
+
+      <aside class="col-side">
+        <section class="panel">
+          <h2 id="tryLiveHeading">Try It Live</h2>
+          <p class="side-desc">
+            Type <code id="liveHint" dir="ltr">\intro</code> then press an enabled trigger key (Space / Tab / Enter) to test right here.
+          </p>
+          <textarea id="liveTestArea" rows="6" dir="auto" placeholder="Type your trigger + Space here..."></textarea>
+        </section>
+      </aside>
+    </div>
+  </main>
+  <script src="i18n.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>
