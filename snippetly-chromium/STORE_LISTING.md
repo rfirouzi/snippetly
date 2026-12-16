@@ -15,7 +15,7 @@ Productivity
 text expander, snippets, productivity, email templates, shortcuts, typing, multilingual, offline, privacy
 
 ## Privacy Policy URL
-https://github.com/YOUR-USERNAME/snippetly/blob/main/PRIVACY.md
+https://github.com/rfirouzi/snippetly/blob/main/PRIVACY.md
 
 ## Full Description
 Snippetly lets you define short triggers—like `\intro`, `\fu`, or `\meet`—and instantly expand full emails, replies, and reusable phrases anywhere you type on the web.

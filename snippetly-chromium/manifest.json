@@ -5,6 +5,7 @@
   "minimum_chrome_version": "109",
   "description": "Lightweight, private, multilingual text snippet expander for Chrome, Edge, Opera, and Chromium browsers. Expand phrases and emails anywhere with conflict-free shortcuts.",
   "author": "Rasoul Firouzi",
+  "homepage_url": "https://github.com/rfirouzi/snippetly",
   "content_security_policy": {
     "extension_pages": "script-src 'self'; object-src 'self'"
   },
